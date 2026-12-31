@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Midnight Avenue</title>
+<meta property="og:title" content="Midnight Avenue">
+<meta property="og:image" content="cover.jpg">
+<meta name="description" content="A 3D endless driving game. Steer an orange wedge sports car down a rainy neon city avenue at night, weave through traffic, earn near-miss bonuses and use boost. Wet road reflections, glowing signs, fog and rain, seen from a chase camera. Works with keyboard or touch. Also: traffic racer, highway runner, cyberpunk car game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff;--hot:#ff8a3c;--bg:#0b0716}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:600 16px/1.45 Montserrat,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:fixed;pointer-events:none;text-shadow:0 1px 8px #000a;font-variant-numeric:tabular-nums}
+#tl{top:calc(18px + env(safe-area-inset-top));left:calc(20px + env(safe-area-inset-left))}
+#score{font-size:32px;font-weight:800;line-height:1.05}
+#sub{font-size:14px;opacity:.85}
+#bl{bottom:calc(26px + env(safe-area-inset-bottom));left:calc(20px + env(safe-area-inset-left))}
+#kmh{font-size:42px;font-weight:800;line-height:1}
+#bl small{font-size:16px}
+.bar{display:flex;gap:3px;margin-top:7px}
+.bar i{width:6px;height:13px;background:#fff3;border-radius:1px}
+.bar i.on{background:#ffb27a;box-shadow:0 0 7px #ff7a2a}
+#nitro{margin-top:9px;width:159px;height:5px;background:#fff3;border-radius:3px;overflow:hidden}
+#nitro b{display:block;height:100%;width:100%;background:#4fe3ff;transform-origin:left}
+#msg{left:0;right:0;top:24%;text-align:center;font-size:26px;font-weight:800;opacity:0;transition:opacity .25s}
+#tr{position:fixed;z-index:3;top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));display:flex;gap:8px}
+button{font:800 16px Montserrat,system-ui,sans-serif;color:#fff;border:0;border-radius:8px;min-height:44px;cursor:pointer;touch-action:none}
+button:focus-visible{outline:3px solid #4fe3ff;outline-offset:2px}
+#tr button{background:#0008;padding:0 13px;font-size:14px}
+@media(max-width:560px){#tr{flex-direction:column;align-items:flex-end}}
+#pads{position:fixed;z-index:2;right:calc(16px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom));display:none;gap:10px}
+#pads button{width:76px;height:76px;border-radius:50%;background:#0007;border:2px solid #fff6;font-size:14px;padding:0}
+#pads #pb{border-color:#4fe3ff}
+#pads button.on{background:#fff4}
+#menu{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;padding:calc(12vh + env(safe-area-inset-top)) 20px 0;background:linear-gradient(#0b0716d9,#0b071600 55%)}
+#menu[hidden]{display:none}
+h1{margin:0;font-size:clamp(34px,9vw,52px);line-height:1.05;font-weight:800;text-shadow:0 2px 18px #000}
+#info{margin:12px 0 18px;max-width:34ch;text-shadow:0 1px 8px #000}
+#go{background:var(--hot);color:#1d0b00;padding:0 34px;font-size:19px;min-height:54px}
+@media(max-width:560px){#menu{padding-top:calc(186px + env(safe-area-inset-top))}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Night driving game"></canvas>
+<div id="tl" class="hud"><div id="score">0</div><div id="sub"></div></div>
+<div id="bl" class="hud"><div><span id="kmh">0</span> <small>km/h</small></div><div class="bar" id="bar"></div><div id="nitro"><b></b></div></div>
+<div id="msg" class="hud" role="status"></div>
+<div id="tr"><button id="snd" aria-pressed="true">Sound on</button><button id="gfx">Graphics: high</button><button id="pau">Pause</button></div>
+<div id="pads"><button id="pk">Brake</button><button id="pb">Boost</button></div>
+<div id="menu"><h1 id="ttl">Midnight Avenue</h1><p id="info">Loading the city…</p><button id="go" hidden>Drive</button></div>
+
+<script>
+addEventListener('error',e=>{if(!window.__ready)document.getElementById('info').textContent='The 3D view could not start in this browser. Try a current Chrome, Safari or Edge with hardware acceleration on.'},true);
+</script>
+<script src="game.min.js"></script>
+</body>
+</html>

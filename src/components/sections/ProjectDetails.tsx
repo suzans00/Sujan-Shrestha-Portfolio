@@ -31,6 +31,7 @@ export default function ProjectDetails({ project, onClose }: { project: Project;
         </div>
 
         {project.playable && <div className="mt-12"><CarGame /></div>}
+        {project.id === 'midnight-avenue' && <iframe src="midnight-avenue/index.html" title="Midnight Avenue" allow="autoplay; fullscreen" className="mt-12 h-[75vh] w-full rounded-2xl border-0 bg-ink" />}
 
         <div className="mt-12">
           <img key={image.file} src={projectImages[image.file]} alt={image.alt} className="max-h-[75vh] w-full rounded-3xl bg-ink object-contain" />

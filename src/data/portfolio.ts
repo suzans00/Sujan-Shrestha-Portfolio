@@ -36,6 +36,7 @@ export const profile = {
 export const socials = [
   { name: 'GitHub', handle: 'suzans00', url: 'https://github.com/suzans00' },
   { name: 'Facebook', handle: 'suzan.shrestha.45479', url: 'https://www.facebook.com/suzan.shrestha.45479' },
+    { name: 'Instagram', handle: 'suzzanshresthaa', url: 'https://www.instagram.com/suzzanshresthaa/' },
 ];
 
 export const navigation = [
@@ -214,6 +215,26 @@ export const projects: Project[] = [
     ],
     repo: 'https://github.com/suzans00/car-game',
     playable: true,
+  },
+    {
+    id: 'midnight-avenue',
+    name: 'Midnight Avenue',
+    title: 'A 3D Night Driving Game for the Browser',
+    category: '3D web game',
+    description: 'An endless driving game on a rainy neon avenue. Weave through traffic, pass close to cars for bonus points and use boost. Play it in the details.',
+    status: 'Working, plays in the browser',
+    technologies: ['JavaScript', 'Three.js', 'WebGL', 'GLSL', 'Web Audio', 'HTML', 'CSS'],
+    features: ['Wet road that reflects signs, lamps and cars', 'Traffic and levels that get faster', 'Near-miss bonuses that charge the boost', 'Keyboard and touch controls'],
+    notBuiltYet: [],
+    how: [
+      { title: 'A city that recycles', text: 'Eight street blocks move past the car and return at the far end, so the avenue never stops.' },
+      { title: 'Built with AI assistance', text: 'I made this game with Claude, inspired by a TikTok by @dimitrii_swan.' },
+    ],
+    images: [
+      { file: 'midnight-avenue-1', alt: 'Orange sports car on a wet neon street at night' },
+      { file: 'midnight-avenue-2', alt: 'The same street in a tall phone view' },
+    ],
+    repo: 'https://github.com/suzans00/Midnight-Avenue-driving-game',
   },
 ];
 
