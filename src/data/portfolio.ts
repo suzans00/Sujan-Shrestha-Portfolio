@@ -107,6 +107,36 @@ export const skills: { name: string; items: { name: string; icon: string; where?
 
 export const projects: Project[] = [
   {
+    id: 'suzaris',
+    name: 'SUZARIS',
+    title: 'An AI Voice Assistant That Runs Your Windows Computer',
+    category: 'AI and desktop',
+    description: 'A desktop assistant you talk to. Say "Hey SUZARIS" and it opens apps, finds files, sets reminders and answers questions out loud.',
+    status: 'Working, runs locally on Windows',
+    technologies: ['Python', 'FastAPI', 'WebSockets', 'React.js', 'TypeScript', 'Three.js', 'Electron', 'Whisper', 'SQLite', 'Gemini and Claude APIs'],
+    features: [
+      'Wakes up when you say "Hey SUZARIS"',
+      'Speech recognition and voice on the computer itself',
+      'Opens apps, websites, files and folders',
+      'File search by name, type, date or words inside',
+      'Notes, reminders, weather and a system monitor',
+      'Asks before it deletes files or runs programs',
+    ],
+    notBuiltYet: ['Signed installer', 'macOS and Linux versions'],
+    how: [
+      { title: 'A wake phrase without a wake model', text: 'No ready-made model knows the name SUZARIS, so Whisper transcribes short phrases on the computer and sound-alike spellings are matched.' },
+      { title: 'The AI only picks tools', text: 'The model chooses from a fixed list of actions. It can never run a command it wrote itself.' },
+      { title: 'Approval in code', text: 'Every action passes one gate that checks it, asks when it is risky and records what really happened.' },
+      { title: 'You can interrupt it', text: 'Talking over a reply lowers the voice at once. If it was only an echo, the reply carries on.' },
+    ],
+    images: [
+      { file: 'suzaris-1', alt: 'SUZARIS answering a question aloud in its dark theme' },
+      { file: 'suzaris-2', alt: 'SUZARIS home screen: Your Computer. Your Voice.' },
+      { file: 'suzaris-3', alt: 'SUZARIS listening, with cyan rings around the core' },
+    ],
+    repo: 'https://github.com/suzans00/SUZARIS-AI-Desktop-Voice-Assistant',
+  },
+  {
     id: 'eduwatch',
     name: 'EDUwatch',
     title: 'Real-Time Virtual Student Monitoring and Attendance System Using Computer Vision',
