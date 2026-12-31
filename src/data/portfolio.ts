@@ -112,12 +112,13 @@ export const projects: Project[] = [
     title: 'Real-Time Virtual Student Monitoring and Attendance System Using Computer Vision',
     category: 'AI and computer vision',
     description: 'An intelligent virtual classroom monitoring platform that uses computer vision to monitor student attendance and engagement during online classes.',
-    status: 'Working, runs locally or on a server',
+    status: 'Version 7.0, runs locally or on a server',
     technologies: ['Python', 'Flask', 'React.js', 'OpenCV', 'MediaPipe', 'YOLOv8', 'MySQL', 'WebRTC'],
     features: [
       'Real-time monitoring in live online classes',
       'Face recognition that verifies attendance',
       'Present, Absent, Distracted and Sleeping status',
+      'Camera permissions: students ask, the teacher approves or revokes',
       'Webcam monitoring, plus one camera for a whole classroom',
       'React meeting app with a monitoring view for instructors',
       'Attendance and attention reports as CSV and PDF',
@@ -127,6 +128,7 @@ export const projects: Project[] = [
       { title: 'A decision every 3 seconds', text: 'Eye closure, yawning, head pose and gaze are read from a face mesh, and a new problem state must last 6 seconds before it is shown.' },
       { title: 'Calibrated per student', text: 'Eye closure is compared with that student’s own open-eye level, not one fixed number for everyone.' },
       { title: 'Phones and books', text: 'YOLOv8 spots phones, books, laptops and people, with a separate threshold for phones because they are small.' },
+      { title: 'Fair attendance', text: 'Only verified time counts as present. Approved camera-off, camera trouble and lost connections are measured separately.' },
       { title: 'Video that gets through', text: 'Browsers connect directly with WebRTC. When a network blocks that, EDUwatch relays the video itself.' },
     ],
     images: [
